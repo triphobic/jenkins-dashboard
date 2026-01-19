@@ -1,0 +1,18 @@
+{
+  "name": "qcard-test-suite",
+  "version": "1.0.0",
+  "description": "Automated test suite for QCard API and Frontend",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test tests/api/",
+    "test:e2e": "playwright test tests/e2e/",
+    "test:health": "playwright test tests/api/health.spec.ts",
+    "report": "playwright show-report",
+    "report:open": "open playwright-report/index.html"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.10.0",
+    "dotenv": "^16.3.1"
+  }
+}
