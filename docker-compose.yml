@@ -6,21 +6,28 @@ services:
     container_name: jenkins
     restart: unless-stopped
     user: root
+    expose:
+      - "8080"
     ports:
-      - "8080:8080"     # Web UI
-      - "50000:50000"   # Agent connections
+      - "50000:50000"   # Agent connections (keep this for Jenkins agents)
     volumes:
       - jenkins_home:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - JAVA_OPTS=-Djenkins.install.runSetupWizard=true
     networks:
-      - jenkins-network
+      - dokploy-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.jenkins.rule=Host(`jenkins.softwareflo.com`)"
+      - "traefik.http.routers.jenkins.entrypoints=websecure"
+      - "traefik.http.routers.jenkins.tls.certresolver=letsencrypt"
+      - "traefik.http.services.jenkins.loadbalancer.server.port=8080"
 
 volumes:
   jenkins_home:
     driver: local
 
 networks:
-  jenkins-network:
-    driver: bridge
+  dokploy-network:
+    external: true
